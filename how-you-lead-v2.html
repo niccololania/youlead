@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How You Lead — Professional Profile Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f3f0;--white:#fff;--ink:#111110;--muted:#888680;--border:#e0ddd8;--E:#7b4fa6;--I:#d4531e;--R:#2e6dbf;--S:#2a9248;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+.page{display:none;}.page.active{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.screen{display:none;}.screen.active{display:block;animation:fi .35s ease;}
+.top-nav{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.5rem;border-bottom:1px solid var(--border);background:var(--white);position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:.13em;cursor:pointer;color:var(--ink);}
+.nav-right{font-size:.63rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+.nav-back-btn{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);cursor:pointer;border:1px solid var(--border);background:none;padding:.35rem .8rem;border-radius:2px;font-family:'DM Sans',sans-serif;transition:all .2s;}
+.nav-back-btn:hover{color:var(--ink);border-color:var(--ink);}
+.aw{max-width:780px;margin:0 auto;padding:0 1.25rem 4rem;}
+.pb{width:100%;height:3px;background:var(--border);margin-bottom:2.5rem;border-radius:2px;overflow:hidden;display:none;}
+.pf{height:100%;background:var(--ink);border-radius:2px;transition:width .5s ease;}
+.hero{padding:2.5rem 0 1.5rem;text-align:center;}
+.hero-ey{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--muted);margin-bottom:.8rem;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,9vw,5.5rem);letter-spacing:.04em;line-height:.9;margin-bottom:1.2rem;}
+.hero h1 em{font-style:normal;color:var(--R);}
+.hero p{font-size:.95rem;line-height:1.65;color:var(--muted);max-width:460px;margin:0 auto 2rem;}
+.istrip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;max-width:440px;margin:0 auto 2rem;}
+.ic{background:var(--bg);padding:.8rem;text-align:center;}
+.iv{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;line-height:1;}
+.il{font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.1rem;}
+.fbox{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.75rem;max-width:440px;margin:0 auto;}
+.fl{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem;display:block;}
+.fi{width:100%;padding:.72rem .9rem;border:1.5px solid var(--border);background:var(--bg);font-family:'DM Sans',sans-serif;font-size:.93rem;color:var(--ink);outline:none;border-radius:2px;transition:border-color .2s;margin-bottom:.9rem;}
+.fi:focus{border-color:var(--ink);}
+.bs{display:block;width:100%;margin-top:1rem;padding:.85rem;background:var(--ink);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:.78rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s;}
+.bs:hover{background:#2a2a2a;}
+.mn{font-size:.68rem;color:var(--muted);text-align:center;margin-top:.9rem;}
+/* ── QUESTION CARD ── */
+.qwrap{position:relative;overflow:hidden;}
+.qcard{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.75rem 1.75rem 1.4rem;margin-bottom:.9rem;transition:opacity .18s ease,transform .18s ease;}
+.qcard.exit-left{opacity:0;transform:translateX(-28px);}
+.qcard.exit-right{opacity:0;transform:translateX(28px);}
+.qcard.enter-right{opacity:0;transform:translateX(28px);}
+.qcard.enter-left{opacity:0;transform:translateX(-28px);}
+.qstep{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between;}
+/* ── PROGRESS DOTS — 32 equal segments ── */
+.qstep-dots{display:flex;gap:2px;align-items:center;max-width:140px;flex:0 0 140px;}
+.qdot{flex:1;height:3px;border-radius:2px;background:var(--border);transition:background .25s;}
+.qdot.done{background:var(--ink);}
+.qdot.curr{background:var(--ink);opacity:.45;}
+.qtext{font-size:1.02rem;line-height:1.58;font-weight:400;margin-bottom:1.6rem;}
+.qtap-hint{font-size:.62rem;color:var(--muted);text-align:center;margin-bottom:.9rem;letter-spacing:.06em;opacity:.7;}
+/* ── LIKERT ── */
+.lw{display:flex;gap:.45rem;}
+.lw label{flex:1;cursor:pointer;}
+.lw input[type="radio"]{display:none;}
+.lb{display:flex;flex-direction:column;align-items:center;padding:.75rem .2rem;border:1.5px solid var(--border);border-radius:4px;gap:.3rem;transition:all .15s;text-align:center;min-height:62px;justify-content:center;-webkit-tap-highlight-color:transparent;user-select:none;}
+.ln{font-size:.9rem;font-weight:600;color:var(--muted);}
+.ll{font-size:.62rem;line-height:1.3;color:var(--muted);}
+@media(max-width:400px){.ll{font-size:.55rem;}.qstep-dots{max-width:100px;flex-basis:100px;}}
+.lb.sel{background:var(--ink);border-color:var(--ink);transform:scale(1.06);box-shadow:0 3px 12px rgba(0,0,0,.18);}
+.lb.sel .ln,.lb.sel .ll{color:white;}
+.lw label:hover .lb:not(.sel){border-color:#999;background:#faf9f7;}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1.06)}}
+.lb.sel{animation:pulse .22s ease forwards;}
+/* ── NAV ROW ── */
+.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:1.3rem;min-height:40px;}
+.bn{padding:.65rem 1.6rem;font-family:'DM Sans',sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .2s;}
+.bnx{background:var(--ink);color:white;border:none;}.bnx:hover{background:#2a2a2a;}.bnx:disabled{opacity:.35;cursor:not-allowed;}
+.bpv{background:transparent;color:var(--muted);border:1px solid var(--border);}.bpv:hover{border-color:var(--ink);color:var(--ink);}
+.bpv.hidden{opacity:0;pointer-events:none;}
+.ls{text-align:center;padding:5rem 2rem;}
+.sp{width:40px;height:40px;border:2.5px solid var(--border);border-top-color:var(--ink);border-radius:50%;animation:spin .75s linear infinite;margin:0 auto 1.75rem;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ls p{font-size:.95rem;color:var(--muted);font-style:italic;}
+.rh{padding:1.75rem 0 1.25rem;}
+.sh{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.9rem;padding-bottom:.45rem;border-bottom:1px solid var(--border);}
+.dbr{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:1.3rem 0;gap:3px;}
+.dbs{border-radius:2px;}
+.dlb{display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:1.75rem;}
+.dl2{display:flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.07em;}
+.dl2d{width:7px;height:7px;border-radius:50%;}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:1.75rem;}
+.dch{font-size:.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:.38rem .15rem;border-radius:2px 2px 0 0;color:white;margin-bottom:3px;}
+.sc{border-radius:3px;padding:.55rem .4rem;text-align:center;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .15s;border:1px solid transparent;}
+.sc:hover{transform:scale(1.04);}
+.rn{font-family:'Bebas Neue',sans-serif;font-size:1.45rem;line-height:1;margin-bottom:.1rem;}
+.sn{font-size:.56rem;font-weight:500;line-height:1.2;}
+.ss{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.3rem;margin-bottom:1.75rem;}
+.sr{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem;}
+.sr:last-child{margin-bottom:0;}
+.sl{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;min-width:155px;}
+.st{flex:1;height:4px;background:var(--border);border-radius:3px;overflow:hidden;}
+.sf{height:100%;border-radius:3px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.sp2{font-size:.75rem;font-weight:600;min-width:34px;text-align:right;}
+.t5i{background:var(--white);border:1px solid var(--border);border-radius:3px;padding:.9rem 1.1rem;margin-bottom:.55rem;display:flex;gap:.9rem;align-items:flex-start;}
+.t5r{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;line-height:1;min-width:24px;}
+.t5n{font-weight:600;font-size:.92rem;margin-bottom:.12rem;}
+.t5t{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-left:.45rem;}
+.t5d{font-size:.86rem;color:var(--muted);line-height:1.5;}
+.igrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:1.75rem;}
+.ic2{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.1rem;}
+.ic2 h4{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:.65rem;}
+.il2{list-style:none;}
+.il2 li{font-size:.82rem;line-height:1.4;padding:.32rem 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:.45rem;}
+.il2 li:last-child{border-bottom:none;}
+.il2 li::before{content:'→';color:var(--muted);flex-shrink:0;margin-top:.04rem;}
+.career-section{margin-bottom:1.75rem;}
+.csec-lbl{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap;}
+.csec-badge{font-size:.58rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.25rem .65rem;border-radius:20px;white-space:nowrap;}
+.csec-title{font-size:.82rem;font-weight:500;color:var(--muted);}
+.cc{display:flex;align-items:flex-start;gap:.85rem;background:var(--white);border:1px solid var(--border);border-radius:3px;padding:.85rem 1rem;margin-bottom:.5rem;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;}
+.cc:hover{transform:translateY(-2px);box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:#bbb;}
+.cc-icon{font-size:1.25rem;flex-shrink:0;margin-top:.05rem;}
+.cc-title{font-weight:600;font-size:.88rem;margin-bottom:.08rem;}
+.cc-desc{font-size:.82rem;color:var(--muted);line-height:1.45;margin-bottom:.25rem;}
+.cc-hint{font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;}
+/* ── BOTTOM ACTIONS ── */
+.restart-area{display:flex;align-items:center;justify-content:center;gap:.7rem;flex-wrap:wrap;margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid var(--border);}
+.br{background:none;border:1px solid var(--border);font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:.55rem 1.4rem;cursor:pointer;border-radius:2px;transition:all .2s;}
+.br:hover{color:var(--ink);border-color:var(--ink);}
+.btn-print{background:var(--ink);color:white;border:none;font-family:'DM Sans',sans-serif;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:.55rem 1.6rem;cursor:pointer;border-radius:2px;transition:background .2s;}
+.btn-print:hover{background:#2a2a2a;}
+/* CAREER DETAIL */
+.cp{max-width:860px;margin:0 auto;padding:0 1.25rem 5rem;}
+.dband-l{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:white;}
+.ctb{padding:2rem 0 1.75rem;}
+.cib{font-size:2.2rem;margin-bottom:.6rem;}
+.ctlg{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4rem);letter-spacing:.02em;line-height:.9;margin-bottom:.65rem;}
+.csp{font-size:.95rem;line-height:1.6;color:var(--muted);max-width:560px;}
+.sstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px;overflow:hidden;margin:1.75rem 0;}
+.stc{background:var(--white);padding:1.1rem 1.25rem;}
+.stl{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+.stv{font-family:'Bebas Neue',sans-serif;font-size:1.65rem;line-height:1;letter-spacing:.02em;}
+.stn{font-size:.68rem;color:var(--muted);margin-top:.18rem;}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem;}
+.ccard{background:var(--white);border:1px solid var(--border);border-radius:4px;padding:1.35rem;}
+.ccard.full{grid-column:1/-1;}
+.cts{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-bottom:.85rem;padding-bottom:.42rem;border-bottom:1px solid var(--border);}
+.cbody{font-size:.9rem;line-height:1.68;color:#333;}
+.sentrow{margin-bottom:.9rem;}
+.sentlb{display:flex;justify-content:space-between;align-items:center;margin-bottom:.35rem;}
+.sentnm{font-size:.8rem;font-weight:500;}
+.sentsc{font-size:.75rem;font-weight:600;}
+.senttr{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.sentfi{height:100%;border-radius:3px;width:0;transition:width 1s ease;}
+.blist{list-style:none;}
+.blist li{font-size:.85rem;line-height:1.45;padding:.38rem 0;border-bottom:1px solid var(--border);display:flex;gap:.55rem;align-items:flex-start;}
+.blist li:last-child{border-bottom:none;}
+.blist.pros li::before{content:'✦';color:var(--S);flex-shrink:0;margin-top:.1rem;}
+.blist.cons li::before{content:'◆';color:var(--muted);flex-shrink:0;margin-top:.1rem;}
+.blist.tips li::before{content:'→';flex-shrink:0;margin-top:.1rem;}
+.tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.65rem;}
+.tag{font-size:.7rem;padding:.22rem .6rem;border-radius:2px;border:1px solid var(--border);color:var(--ink);}
+.mqt{padding:1.3rem;border-left:3px solid;margin:1rem 0;font-style:italic;font-size:.88rem;line-height:1.6;color:var(--muted);background:var(--bg);border-radius:0 4px 4px 0;}
+.bbk{display:flex;justify-content:center;margin-top:2.5rem;padding-top:1.75rem;border-top:1px solid var(--border);}
+.bbtn{padding:.82rem 2.2rem;background:var(--ink);color:white;font-family:'DM Sans',sans-serif;font-size:.76rem;font-weight:600;letter-spacing:.17em;text-transform:uppercase;border:none;cursor:pointer;border-radius:2px;transition:background .2s;}
+.bbtn:hover{background:#2a2a2a;}
+@media(max-width:580px){
+  .sgrid{grid-template-columns:repeat(2,1fr)}
+  .igrid{grid-template-columns:1fr}
+  .sl{min-width:90px;font-size:.62rem}
+  .tcol{grid-template-columns:1fr}
+  .sstrip{grid-template-columns:1fr}
+  .istrip{grid-template-columns:1fr}
+  .qstep-dots{max-width:100px;flex-basis:100px;}
+}
+/* ── PRINT ── */
+@media print{
+  .top-nav,.pb,.nav-row,.restart-area,.career-section,.page:not(.active),.screen:not(#s-results){display:none!important;}
+  body,html{background:white!important;}
+  .page.active,.screen#s-results{display:block!important;animation:none!important;}
+  .aw{max-width:100%!important;padding:0 1cm!important;}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color-adjust:exact!important;}
+  .rh,.ss,.igrid,.t5i,.ic2,.sgrid{break-inside:avoid;page-break-inside:avoid;}
+  .cc,.sc{box-shadow:none!important;transform:none!important;}
+  .rh{padding:.5rem 0;}
+  .sh{margin-bottom:.5rem;padding-bottom:.3rem;}
+  .rh::before{content:'HOW YOU LEAD · Professional Talent Report';display:block;font-size:7pt;letter-spacing:.3em;text-transform:uppercase;color:#aaa;margin-bottom:.4rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="page active" id="page-assess">
+  <nav class="top-nav">
+    <div class="nav-logo" onclick="goAssess()">How You Lead</div>
+    <div class="nav-right" id="navR">Assessment</div>
+  </nav>
+  <div class="aw">
+    <div class="pb" id="pb"><div class="pf" id="pf" style="width:0%"></div></div>
+    <div class="screen active" id="s-start">
+      <div class="hero">
+        <div class="hero-ey">Professional Talent Profile · 2025</div>
+        <h1>HOW YOU<br><em>LEAD</em></h1>
+        <p>32 questions to uncover your natural leadership talents. No hints during the assessment — the reveal comes at the end.</p>
+        <div class="istrip">
+          <div class="ic"><div class="iv">32</div><div class="il">Questions</div></div>
+          <div class="ic"><div class="iv">4</div><div class="il">Domains</div></div>
+          <div class="ic"><div class="iv">~5'</div><div class="il">Duration</div></div>
+        </div>
+      </div>
+      <div class="fbox">
+        <label class="fl" for="roleIn">Your current work area</label>
+        <select class="fi" id="roleIn" style="margin-bottom:0;cursor:pointer;appearance:none;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%228%22 viewBox=%220 0 12 8%22><path d=%22M1 1l5 5 5-5%22 stroke=%22%23888680%22 stroke-width=%221.5%22 fill=%22none%22/></svg>');background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.5rem;">
+          <option value="" disabled selected>Select your area…</option>
+          <option value="marketing">Marketing</option>
+          <option value="sales">Sales & Business Development</option>
+          <option value="product">Product Management</option>
+          <option value="engineering">Engineering & Technology</option>
+          <option value="data">Data & Analytics</option>
+          <option value="strategy">Strategy & Consulting</option>
+          <option value="operations">Operations & Project Management</option>
+          <option value="finance">Finance & Controlling</option>
+          <option value="hr">People, HR & L&D</option>
+          <option value="customer">Customer Success & CX</option>
+          <option value="design">Design & UX</option>
+          <option value="startup">Startup & Entrepreneurship</option>
+          <option value="other">Other / General Management</option>
+        </select>
+        <button class="bs" onclick="startTest()">Begin Assessment →</button>
+      </div>
+      <p class="mn">No account required · Data saved locally · Confidential</p>
+    </div>
+    <div class="screen" id="s-q">
+      <div class="qwrap" id="qwrap"><div id="qc"></div></div>
+      <div class="nav-row">
+        <button class="bn bpv" id="btnPrev" onclick="prevQ()">← Back</button>
+        <button class="bn bnx" id="btnNext" onclick="nextQ()" disabled>Next →</button>
+      </div>
+    </div>
+    <div class="screen" id="s-load">
+      <div class="ls"><div class="sp"></div><p>Analysing your responses...</p></div>
+    </div>
+    <div class="screen" id="s-results">
+      <div id="resC"></div>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-career">
+  <nav class="top-nav">
+    <div class="nav-logo" onclick="goAssess()">How You Lead</div>
+    <button class="nav-back-btn" onclick="backToResults()">← Back to Results</button>
+  </nav>
+  <div id="cpC"></div>
+</div>
+
+<script>
+const DOM={E:{name:'Executing',color:'#7b4fa6',light:'#f3eef9',label:'EXECUTING'},I:{name:'Influencing',color:'#d4531e',light:'#fdf0ea',label:'INFLUENCING'},R:{name:'Relationship Building',color:'#2e6dbf',light:'#eaf1fb',label:'RELATIONSHIP BUILDING'},S:{name:'Strategic Thinking',color:'#2a9248',light:'#eaf5ee',label:'STRATEGIC THINKING'}};
+const STR={Achiever:{d:'E',l:'Achiever',x:'An intrinsic need to produce concrete results every day, with relentless drive.'},Arranger:{d:'E',l:'Arranger',x:'Optimises resources and people to maximise collective efficiency.'},Belief:{d:'E',l:'Belief',x:'Non-negotiable core values guide every action and decision consistently.'},Consistency:{d:'E',l:'Consistency',x:'Clear rules and uniform treatment ensure everyone is dealt with fairly.'},Deliberative:{d:'E',l:'Deliberative',x:'Carefully weighs risks before acting — caution is a strategic strength.'},Discipline:{d:'E',l:'Discipline',x:'Structures work through precise routines, systems and rigorous planning.'},Focus:{d:'E',l:'Focus',x:'Filters distractions and persists toward the goal without wavering.'},Responsibility:{d:'E',l:'Responsibility',x:'Total ownership of commitments: a promise made is a promise kept.'},Restorative:{d:'E',l:'Restorative',x:'Energised by complex problems — loves analysing and fixing what is broken.'},Activator:{d:'I',l:'Activator',x:'Turns ideas into immediate action — the engine that gets things moving.'},Command:{d:'I',l:'Command',x:'Takes control with natural authority in uncertain or critical moments.'},Communication:{d:'I',l:'Communication',x:'Turns complex ideas into clear, compelling and memorable messages.'},Competition:{d:'I',l:'Competition',x:'Measures progress against others and is motivated to be among the best.'},Maximizer:{d:'I',l:'Maximizer',x:'Transforms good into great — always pushes toward peak performance.'},SelfAssurance:{d:'I',l:'Self-Assurance',x:"Unwavering confidence in one's own abilities and judgement, even under pressure."},Significance:{d:'I',l:'Significance',x:'Wants to make a meaningful impact and be recognised for important contributions.'},Woo:{d:'I',l:'Woo',x:'Wins others over with ease and genuine charm from the very first meeting.'},Adaptability:{d:'R',l:'Adaptability',x:'Lives in the present and responds to change with natural flexibility.'},Connectedness:{d:'R',l:'Connectedness',x:'Believes everything is linked — every action carries a deeper meaning.'},Developer:{d:'R',l:'Developer',x:'Spots potential in others and enjoys nurturing their growth step by step.'},Empathy:{d:'R',l:'Empathy',x:"Senses others' emotions with accuracy and responds with genuine understanding."},Harmony:{d:'R',l:'Harmony',x:'Seeks common ground, avoids unnecessary conflict and builds consensus.'},Includer:{d:'R',l:'Includer',x:'Expands social circles and ensures no one is left on the margins.'},Individualization:{d:'R',l:'Individualization',x:'Recognises the unique qualities of each person and tailors approaches accordingly.'},Positivity:{d:'R',l:'Positivity',x:'Brings enthusiasm, optimism and contagious energy to every environment.'},Relator:{d:'R',l:'Relator',x:'Prefers deep, authentic relationships built and cultivated over time.'},Analytical:{d:'S',l:'Analytical',x:'Seeks root causes and data to fully understand before drawing conclusions.'},Context:{d:'S',l:'Context',x:'Makes sense of the present by studying the past and historical dynamics.'},Futuristic:{d:'S',l:'Futuristic',x:'Inspired by future possibilities and energises others with compelling visions.'},Ideation:{d:'S',l:'Ideation',x:'Loves ideas and finds unexpected connections between distant concepts.'},Input:{d:'S',l:'Input',x:"Constantly collects information and skills — you never know when they'll matter."},Intellection:{d:'S',l:'Intellection',x:'Loves deep reflection and is fully at home with complex, layered thinking.'},Learner:{d:'S',l:'Learner',x:'The process of learning itself is energising — the journey matters as much as the destination.'},Strategic:{d:'S',l:'Strategic',x:'Quickly identifies the most effective path through complexity and competing options.'}};
+const QP=[{id:'q1',d:'E',s:'Achiever',t:'At the end of each working day, I feel a strong need to have produced something concrete and measurable.'},{id:'q2',d:'E',s:'Discipline',t:'I organise my work with precise routines, to-do lists and systems that ensure nothing falls through the cracks.'},{id:'q3',d:'E',s:'Focus',t:'Once I have a clear objective, I filter out distractions and maintain direction until I reach the goal.'},{id:'q4',d:'E',s:'Responsibility',t:'When I commit to something, I always follow through — even if it requires personal sacrifice.'},{id:'q5',d:'E',s:'Restorative',t:'I enjoy analysing broken or problematic situations and finding the best way to fix them.'},{id:'q6',d:'E',s:'Arranger',t:'I can coordinate multiple resources simultaneously and reorganise them on the fly to maximise output.'},{id:'q7',d:'E',s:'Deliberative',t:'Before acting, I carefully assess the risks and potential consequences of every possible choice.'},{id:'q8',d:'E',s:'Consistency',t:'I believe firmly that rules should apply equally to everyone — fairness is non-negotiable.'},{id:'q9',d:'I',s:'Activator',t:'Once a decision is made, I want to act immediately — long planning phases drain my energy.'},{id:'q10',d:'I',s:'Command',t:'In situations of crisis or confusion, I naturally step up to take control and set a clear direction.'},{id:'q11',d:'I',s:'Communication',t:"I can explain complex ideas in a clear and engaging way that holds my audience's full attention."},{id:'q12',d:'I',s:'Maximizer',t:"I'm not interested in taking something mediocre to good — I want to make what's already good truly excellent."},{id:'q13',d:'I',s:'Woo',t:'I connect with new people easily and genuinely enjoy making a strong first impression.'},{id:'q14',d:'I',s:'Significance',t:'I want my work to genuinely matter and for others to recognise the value of what I contribute.'},{id:'q15',d:'I',s:'Competition',t:'Knowing how I rank compared to others motivates me — I want to be among the top performers.'},{id:'q16',d:'I',s:'SelfAssurance',t:'Even under pressure or in uncertain situations, I fully trust my own judgement and capabilities.'},{id:'q17',d:'R',s:'Empathy',t:"I can easily sense how others are feeling, even when they don't express it openly."},{id:'q18',d:'R',s:'Developer',t:'Seeing people grow thanks to my support or coaching gives me deep satisfaction.'},{id:'q19',d:'R',s:'Relator',t:'I prefer a few deep, authentic relationships over many superficial acquaintances.'},{id:'q20',d:'R',s:'Harmony',t:'When conflict arises, I instinctively look for the common ground between the parties involved.'},{id:'q21',d:'R',s:'Positivity',t:'I bring enthusiasm and optimism to my team, even during challenging or high-pressure moments.'},{id:'q22',d:'R',s:'Connectedness',t:'I believe each person and each event is part of a broader, interconnected web of meaning.'},{id:'q23',d:'R',s:'Individualization',t:'I notice the unique differences between people and naturally adapt my approach to each one.'},{id:'q24',d:'R',s:'Adaptability',t:'I respond calmly and flexibly to unexpected changes — pivoting when plans shift feels natural.'},{id:'q25',d:'S',s:'Analytical',t:'Before drawing conclusions, I need to understand the root cause of an issue through data and evidence.'},{id:'q26',d:'S',s:'Strategic',t:'In complex situations, I quickly identify alternative paths and choose the most effective route forward.'},{id:'q27',d:'S',s:'Futuristic',t:'Imagining future scenarios energises me — I love inspiring others with a compelling long-term vision.'},{id:'q28',d:'S',s:'Learner',t:'I love learning new things — the very process of acquiring knowledge motivates me deeply.'},{id:'q29',d:'S',s:'Ideation',t:'I naturally connect seemingly unrelated concepts and generate unexpected, creative ideas.'},{id:'q30',d:'S',s:'Input',t:"I collect information, articles and skills constantly — you never know when they'll become useful."},{id:'q31',d:'S',s:'Intellection',t:'I need time to think things through deeply before acting or expressing a definitive opinion.'},{id:'q32',d:'S',s:'Context',t:'To understand where we are now, I study how we got here — history gives meaning to the present.'}];
+const LL=['Not at all','A little','Somewhat','Quite a bit','Very much'];
+
+const CD={'operations-manager':{icon:'⚙️',title:'Operations Manager',domain:'E',sub:'Ensures strategy becomes reality — on time, on budget and at scale.',stats:[{l:'Demand',v:'↑14%',n:'YoY open roles 2024–25'},{l:'Salary EU',v:'€55–95K',n:'Mid to senior level'},{l:'Remote',v:'42%',n:'Hybrid / fully remote'}],market:"Operations Managers are among the most consistently in-demand roles across every industry. In 2025, the surge in operational complexity — driven by AI integration, global supply chain restructuring and hybrid workforce management — has made this profile more critical than ever.",quote:'"The best ops managers don\'t just fix things — they build systems so things don\'t break." — COO, Series B SaaS',sent:[{l:'Industry Demand',s:88},{l:'Salary Growth',s:72},{l:'Remote Flexibility',s:55},{l:'Career Longevity',s:90}],pros:['Extremely transferable across sectors','Senior path leads to COO and VP-level roles','High job security: operational excellence is recession-resistant','Growing demand in scale-ups'],cons:['Risk of siloing without strategic visibility','Burnout risk in high-growth environments','AI reshaping the lower rungs of the role','Requires continuous upskilling in data tools'],skills:['Process Optimisation','OKR / KPI Management','ERP Systems','Change Management','Budget Control','Lean / Six Sigma','Cross-functional Leadership'],tips:['Certify in Lean, Six Sigma or PRINCE2','Build a portfolio of measurable outcomes','Develop fluency in data tools (Power BI, Tableau, SQL)']},
+'project-manager':{icon:'📋',title:'Project Manager',domain:'E',sub:'Delivers complex initiatives across time, budget and quality — even when all three are under pressure.',stats:[{l:'Demand',v:'↑33%',n:'PMI: 25M new PM roles by 2030'},{l:'Salary EU',v:'€48–85K',n:'Scales with certifications'},{l:'Remote',v:'68%',n:'Highly remote-compatible'}],market:"Project Management is living a golden era. The hybrid work revolution, digital transformation and the explosion of cross-functional initiatives have made skilled PMs essential at every level. Today's PM is expected to be part strategist, part communicator and part data analyst.",quote:'"A great PM is invisible when things go well — and invaluable when they don\'t." — VP Engineering, Fortune 500',sent:[{l:'Industry Demand',s:92},{l:'Salary Growth',s:68},{l:'Remote Flexibility',s:82},{l:'Career Longevity',s:85}],pros:['One of the most certifiable career paths available','Every industry runs projects — extreme portability','Strong freelance market in tech and construction','AI augments PMs rather than replacing them'],cons:['Market saturated at junior level without credentials','PMs own outcomes they don\'t always control','Risk of being reduced to an administrator','Scope creep and stakeholder management are constant stressors'],skills:['Agile / Scrum','PMP / PRINCE2','Risk Management','Jira / Asana / Monday','Stakeholder Management','Budget Forecasting','MS Project'],tips:['PMP certification can increase salary by 20–30%','Learn Agile deeply — the market has largely shifted from waterfall','Build your war stories: scope creep, budget overruns, difficult stakeholders']},
+'chief-of-staff':{icon:'🏗️',title:'Chief of Staff',domain:'E',sub:'Strategic operator at the right hand of leadership — turning vision into execution.',stats:[{l:'Demand',v:'↑25%',n:'Fastest growing exec-adjacent role'},{l:'Salary EU',v:'€70–130K',n:'Varies heavily by company size'},{l:'Remote',v:'38%',n:'Proximity to exec still matters'}],market:"Chief of Staff is emerging as one of the most coveted roles in modern organisations. It sits at the intersection of operations, strategy and leadership — offering unmatched exposure to how companies work at the top.",quote:'"The CoS is the only person whose job is to make everyone else\'s job easier." — CEO, €200M tech company',sent:[{l:'Industry Demand',s:85},{l:'Salary Growth',s:80},{l:'Remote Flexibility',s:40},{l:'Career Longevity',s:78}],pros:['Extraordinary learning curve and executive exposure','Frequently accelerates into VP or C-suite roles','High compensation relative to experience','Unique positioning at the centre of decisions'],cons:['Role scope varies wildly — often undefined','High burnout risk due to always-on demands','Many CoS transition out after 2–3 years','Requires exceptional diplomatic intelligence'],skills:['Executive Communication','Strategic Planning','OKR Facilitation','Internal Communications','Cross-functional Alignment','Prioritisation','Analytical Thinking'],tips:['Define the role clearly before accepting','Build your own internal network — visibility is currency','Document outcomes meticulously']},
+'supply-chain-manager':{icon:'🔗',title:'Supply Chain Manager',domain:'E',sub:'Orchestrates end-to-end product flow with precision and resilience.',stats:[{l:'Demand',v:'↑19%',n:'Post-pandemic resilience investment'},{l:'Salary EU',v:'€52–90K',n:'Logistics premium in manufacturing'},{l:'Remote',v:'35%',n:'Operational proximity often required'}],market:"Supply chain management has been transformed by geopolitical shifts, nearshoring trends and digital twin technology. Companies are investing heavily in supply chain talent that can navigate complexity and leverage real-time data.",quote:'"Supply chain is no longer back-office. It\'s where competitive advantage is won or lost." — Gartner, 2025',sent:[{l:'Industry Demand',s:84},{l:'Salary Growth',s:74},{l:'Remote Flexibility',s:38},{l:'Career Longevity',s:86}],pros:['Critical function elevated to board level','Strong path to VP Operations or COO','Digital supply chain specialisation commands premium','Global opportunities across sectors'],cons:['Complex, high-pressure environment','Geopolitical volatility adds unpredictable risk','Requires constant supplier management','Technology disruption reshaping workflows fast'],skills:['ERP (SAP, Oracle)','Demand Planning','Supplier Management','Logistics Optimisation','Inventory Control','S&OP Process','Data Analytics'],tips:['APICS CSCP or CPIM certification significantly boosts career','Build digital supply chain skills: IoT, digital twin','Develop geopolitical literacy — it\'s now core to the role']},
+'program-director':{icon:'🎯',title:'Program Director',domain:'E',sub:'Leads portfolios of strategic projects ensuring coherent business outcomes at scale.',stats:[{l:'Demand',v:'High',n:'Enterprise transformation wave'},{l:'Salary EU',v:'€85–140K',n:'Senior enterprise level'},{l:'Remote',v:'55%',n:'Hybrid in enterprise settings'}],market:"Program Directors are in exceptional demand as large organisations navigate complex transformation programmes — AI adoption, ERP migrations, M&A integrations and organisational redesigns.",quote:'"A Program Director doesn\'t manage projects. They manage change." — CTO, global bank',sent:[{l:'Industry Demand',s:86},{l:'Salary Growth',s:80},{l:'Remote Flexibility',s:55},{l:'Career Longevity',s:84}],pros:['High strategic visibility and board-level interaction','Strong compensation at enterprise level','Path leads to COO, CTO or transformation leadership','Critical in every industry undergoing digital change'],cons:['Extreme complexity and political navigation required','Risk of owning failures across multiple streams','Can become a permanent "fixer" role','Requires sustained high-energy over long cycles'],skills:['Portfolio Management','Executive Stakeholder Management','Benefits Realisation','Governance Frameworks','Programme Risk Management','Organisational Change','Business Case Development'],tips:['MSP or PgMP certification is the gold standard','Build a track record of measured benefits delivered','Invest in executive presence: board communication is central']},
+'sales-director':{icon:'🎯',title:'Sales Director',domain:'I',sub:'Commercial engine of the business — designing systems, coaching teams and turning pipeline into revenue.',stats:[{l:'Demand',v:'High',n:'Perennial top-10 most-sought role'},{l:'Salary EU',v:'€80–160K',n:'Base + OTE can exceed €250K'},{l:'Remote',v:'55%',n:'Increasingly hybrid across EU'}],market:"Sales leadership in 2025 has evolved from 'head of cold calling' to 'commercial architect' — someone who designs repeatable systems, coaches teams and builds strategic relationships with key accounts.",quote:'"I don\'t hire Sales Directors who can sell. I hire ones who can teach others to sell." — CRO, B2B SaaS',sent:[{l:'Industry Demand',s:90},{l:'Salary Growth',s:85},{l:'Remote Flexibility',s:60},{l:'Career Longevity',s:82}],pros:['Among the highest earning potential of any leadership role','Direct line of sight to revenue impact','Path leads to Chief Revenue Officer','In demand across every sector and geography'],cons:['Quota pressure is relentless and demanding','High turnover for underperformers','Revenue attribution disputes can undermine visibility','Requires constant adaptation to changing dynamics'],skills:['Pipeline Management','Salesforce / HubSpot','MEDDIC / Challenger Sale','Team Coaching','Forecasting','Key Account Management','Negotiation','Revenue Operations'],tips:['Master at least one enterprise sales methodology deeply','Build a track record of team scaling','Learn revenue operations fundamentals']},
+'marketing-leader':{icon:'📣',title:'Marketing Leader',domain:'I',sub:'Brand architect and growth driver — building narratives that convert attention into sustainable business.',stats:[{l:'Demand',v:'↑18%',n:'Growth marketing roles surged post-2023'},{l:'Salary EU',v:'€65–120K',n:'VP/CMO level up to €200K+ in tech'},{l:'Remote',v:'72%',n:'Most remote-compatible leadership role'}],market:"Marketing leadership in 2025 is being redefined by AI. Generative AI has democratised content creation, making the human elements of brand strategy, audience psychology and creative direction more valuable than ever.",quote:'"The best marketing doesn\'t feel like marketing at all. It feels like a point of view." — CMO, consumer tech brand',sent:[{l:'Industry Demand',s:84},{l:'Salary Growth',s:75},{l:'Remote Flexibility',s:78},{l:'Career Longevity',s:70}],pros:['Highly creative role with tangible business impact','AI tools dramatically amplify output for strong marketers','Brand skills increasingly valued across all functions','Strong freelance market for experienced leaders'],cons:['Shorter average tenure than almost any other C-suite role','ROI attribution notoriously difficult for brand work','Constant pressure to adapt to new platforms','Risk of being reduced to a campaign executor'],skills:['Brand Strategy','Demand Generation','SEO/SEM','Marketing Analytics','Content Strategy','AI Tools','CRM & Automation','Positioning & Messaging'],tips:['Build a strong personal brand — marketing leaders must market themselves first','Develop deep expertise in at least one channel','Tie every initiative to business outcomes: pipeline, retention or revenue']},
+'founder-entrepreneur':{icon:'🚀',title:'Founder / Entrepreneur',domain:'I',sub:'Creates something from nothing — the ultimate expression of influencing talent.',stats:[{l:'EU Funding',v:'€52B',n:'Raised across EU startups in 2024'},{l:'5yr Survival',v:'~20%',n:'Of startups survive past year 5'},{l:'Median Age',v:'38',n:"Most successful founders aren't 22"}],market:"Entrepreneurship in 2025 is paradoxically easier and harder than ever. AI has lowered the cost of building dramatically — one person can now do what previously required a team of ten. But attention is fragmented and investors are more selective.",quote:'"The biggest risk is not taking any risk." — M. Zuckerberg',sent:[{l:'Ecosystem Support',s:78},{l:'Access to Capital',s:65},{l:'AI as Leverage',s:95},{l:'Market Risk',s:40}],pros:['Unlimited upside — financial and personal','AI dramatically reduces MVP cost and time to market','European ecosystems are maturing fast','Founder experience respected even after failed ventures'],cons:['Most ventures fail: financial and emotional risk is real','Requires extreme resilience and tolerance for uncertainty','Fundraising is time-consuming','Founder loneliness and burnout are widely underreported'],skills:['Product Thinking','Storytelling & Pitching','Financial Modelling','Go-to-Market Strategy','Customer Discovery','Network Building','Resilience'],tips:['Start with a problem you understand deeply','Build in public: share your journey to attract customers, talent and investors','Launch fast, learn from real users and iterate']},
+'account-executive':{icon:'💼',title:'Account Executive',domain:'I',sub:'Closes deals and manages strategic customer relationships to drive B2B revenue growth.',stats:[{l:'Demand',v:'↑22%',n:'SaaS and B2B enterprise boom'},{l:'Salary EU',v:'€45–85K',n:'Base; OTE often doubles this'},{l:'Remote',v:'65%',n:'Strong remote adoption in tech'}],market:"Account Executives are the revenue engine of modern SaaS and B2B companies. In 2025, the role has become more consultative — buyers are more informed and the best AEs function as trusted advisors.",quote:'"The best AEs don\'t pitch. They diagnose, then they prescribe." — VP Sales, enterprise SaaS',sent:[{l:'Industry Demand',s:86},{l:'Salary Growth',s:80},{l:'Remote Flexibility',s:68},{l:'Career Longevity',s:79}],pros:['Clear and fast performance feedback loop','Excellent OTE upside for consistent performers','Direct path to Sales Manager or Account Director','Strong demand in tech, fintech and consulting'],cons:['Quota pressure creates constant performance anxiety','Role can become commoditised without continuous upskilling','Dependent on lead quality and marketing alignment','High turnover in poorly managed organisations'],skills:['Solution Selling','Salesforce / HubSpot CRM','Discovery & Qualification','Proposal Writing','MEDDIC','Negotiation','Business Acumen','Pipeline Hygiene'],tips:['Master one methodology deeply — MEDDIC is the current standard','Invest in executive presence: senior conversations close big deals','Track your data obsessively']},
+'brand-director':{icon:'🎨',title:'Brand Director',domain:'I',sub:'Shapes how the world sees and thinks about an organisation — building identity that outlasts any campaign.',stats:[{l:'Demand',v:'↑15%',n:'Brand investment up post-2023'},{l:'Salary EU',v:'€70–115K',n:'FMCG and tech pay premiums'},{l:'Remote',v:'60%',n:'Creative functions going hybrid'}],market:"Brand leadership has never been more complex or more critical. In an era of AI-generated content saturation, authentic brand identity has become a genuine competitive advantage.",quote:'"In 2025, the brands that win are the ones people would genuinely miss if they disappeared." — Global Brand Strategist',sent:[{l:'Industry Demand',s:80},{l:'Salary Growth',s:72},{l:'Remote Flexibility',s:62},{l:'Career Longevity',s:76}],pros:['Deep creative and strategic role with long-term impact','Growing importance as AI commoditises generic content','Strong path to CMO in FMCG, fashion and tech','International opportunities in global brand organisations'],cons:['Brand ROI is notoriously hard to measure short-term','Requires navigating creative vision vs commercial pressure','Can be sidelined during performance-marketing-heavy phases','Frequent tension with product and sales over consistency'],skills:['Brand Architecture','Visual Identity','Brand Equity Measurement','Consumer Insights','Integrated Campaign Leadership','Creative Direction','Agency Management'],tips:['Build quantitative skills around brand health metrics','Develop a portfolio of brand transformation case studies','Master internal selling: your best work dies without buy-in']},
+'partnerships-manager':{icon:'🤝',title:'Partnerships Manager',domain:'I',sub:'Builds and scales strategic alliances that accelerate growth and unlock new markets.',stats:[{l:'Demand',v:'↑28%',n:'Ecosystem strategies driving demand'},{l:'Salary EU',v:'€55–95K',n:'Tech and SaaS pay premiums'},{l:'Remote',v:'70%',n:'Remote-compatible with travel spikes'}],market:"Partnerships and alliances have become a cornerstone of modern growth strategy. As companies seek to expand into new markets without acquisition costs, the ability to build and manage partner ecosystems is highly valued.",quote:'"Your ecosystem is your moat. A great Partnerships Manager is the person who builds it." — CRO, platform tech',sent:[{l:'Industry Demand',s:82},{l:'Salary Growth',s:76},{l:'Remote Flexibility',s:72},{l:'Career Longevity',s:78}],pros:['Fast-growing function in tech, SaaS and platform businesses','Highly strategic role with board-level visibility','Strong path to VP Partnerships','Combines sales, relationship and commercial skills'],cons:['ROI of partnerships is slow to materialise','Requires managing complexity across many stakeholders','Often under-resourced relative to direct sales','Partnership agreements create legal complexity'],skills:['Business Development','Contract Negotiation','Ecosystem Strategy','Partner Enablement','Revenue Modelling','Joint Go-to-Market Planning','CRM (Salesforce)'],tips:['Develop a clear framework for partner segmentation early','Build internal credibility first — partnerships fail without alignment','Learn basic contract literacy — it speeds up deal cycles']},
+'hr-business-partner':{icon:'👥',title:'HR Business Partner',domain:'R',sub:'Bridges people strategy with business outcomes — building cultures where talent thrives.',stats:[{l:'Demand',v:'↑22%',n:'Post-pandemic talent strategies'},{l:'Salary EU',v:'€50–90K',n:'Senior HRBPs in tech up to €120K'},{l:'Remote',v:'60%',n:'Increasingly hybrid across industries'}],market:"The HRBP role has undergone a fundamental transformation. Today's HRBP is expected to be a strategic advisor — fluent in workforce analytics, organisational design and cultural architecture.",quote:'"The best HRBPs don\'t think of themselves as HR. They think of themselves as business leaders who specialise in people." — CHRO, global tech',sent:[{l:'Industry Demand',s:82},{l:'Salary Growth',s:70},{l:'Remote Flexibility',s:65},{l:'Career Longevity',s:88}],pros:['Deep impact on culture, talent and employee experience','Growing strategic influence at the executive table','High demand in tech, consulting and financial services','People skills are increasingly AI-proof'],cons:['Caught between employee advocacy and business imperatives','Can be seen as overhead in cost-cutting environments','Navigating layoffs and conflict is emotionally draining','Compensation lags behind other business-facing roles'],skills:['Workforce Planning','Organisational Design','People Analytics','Talent Management','Employment Law','Coaching & Facilitation','Change Management','DEI Strategy'],tips:['Build data fluency: people analytics is now essential','Develop commercial understanding — speak the language of business','CIPD or SHRM qualification significantly strengthens positioning']},
+'customer-success-manager':{icon:'🌟',title:'Customer Success Manager',domain:'R',sub:'Retention architect — building relationships that turn customers into long-term partners.',stats:[{l:'Demand',v:'↑30%',n:'SaaS subscription economy growth'},{l:'Salary EU',v:'€45–80K',n:'Often includes NRR / churn bonus'},{l:'Remote',v:'75%',n:'Highest remote rate in commercial roles'}],market:"Customer Success is one of the defining roles of the subscription economy. As SaaS and platform businesses dominate, the ability to retain and expand accounts has become as commercially critical as acquisition.",quote:'"Retention is the new acquisition. Customer success is the new sales." — VP CS, leading CRM platform',sent:[{l:'Industry Demand',s:88},{l:'Salary Growth',s:72},{l:'Remote Flexibility',s:80},{l:'Career Longevity',s:80}],pros:['One of the fastest-growing roles in tech and SaaS','Clear commercial impact: NRR and churn metrics are visible','Strong path into Sales, Product or VP Customer Success','Highly remote-compatible with global opportunities'],cons:['Can become reactive without proactive tools and time','Account overload is a chronic industry problem','Job security tied to the company\'s own retention','Role definition varies wildly'],skills:['Customer Onboarding','QBR Facilitation','Product Adoption','NRR / Churn Management','Gainsight / ChurnZero','Upsell & Expansion','Data Storytelling'],tips:['Learn to speak revenue: tie conversations to NRR and expansion ARR','Build playbooks for onboarding and EBRs','Develop technical fluency in the products you support']},
+'ld-manager':{icon:'🎓',title:'L&D Manager',domain:'R',sub:'Capability architect — designing learning systems that unlock the potential of every person.',stats:[{l:'Demand',v:'↑19%',n:'AI reskilling wave driving investment'},{l:'Salary EU',v:'€48–85K',n:'L&D Directors up to €110K'},{l:'Remote',v:'65%',n:'Digital-first L&D is now the norm'}],market:"L&D is experiencing its biggest moment in decades. The AI revolution is forcing organisations to reskill at unprecedented speed. Leaders who design impactful, scalable modern learning experiences are in extraordinary demand.",quote:'"Companies winning the war for talent aren\'t offering better salaries. They\'re offering better growth." — CLO, global consulting firm',sent:[{l:'Industry Demand',s:86},{l:'Salary Growth',s:68},{l:'Remote Flexibility',s:70},{l:'Career Longevity',s:85}],pros:['Deep sense of purpose: direct impact on people\'s growth','Huge demand for AI reskilling programmes','Strong growth path to Chief Learning Officer','Growing budget allocation as retention becomes priority'],cons:['L&D is often first cut when budgets tighten','Measuring ROI of learning programmes is genuinely difficult','Can be siloed from business without strategic embedding','Requires constant personal upskilling'],skills:['Instructional Design','LMS Platforms (Docebo, Workday)','Needs Analysis','Coaching','Facilitation','Learning Analytics','AI Learning Tools','Curriculum Design'],tips:['Build measurement frameworks from day one — tie learning to business KPIs','Learn instructional design principles: how people learn is a science','Get comfortable with AI-powered learning tools']},
+'talent-acquisition-lead':{icon:'🔍',title:'Talent Acquisition Lead',domain:'R',sub:'Architect of how an organisation finds and converts the best talent — building the team that builds the company.',stats:[{l:'Demand',v:'↑17%',n:'Talent scarcity driving TA investment'},{l:'Salary EU',v:'€50–90K',n:'Heads of TA up to €120K'},{l:'Remote',v:'72%',n:'Highly remote-compatible function'}],market:"Talent Acquisition has moved from transactional to strategic. In 2025, the best TA leaders are building employer brands, designing candidate experiences and leveraging AI for sourcing and analytics.",quote:'"In a world where everyone is hiring, the winners are the ones who know how to be chosen." — VP People, scale-up tech',sent:[{l:'Industry Demand',s:80},{l:'Salary Growth',s:72},{l:'Remote Flexibility',s:74},{l:'Career Longevity',s:82}],pros:['Highly strategic and visible role in talent-driven organisations','Strong path to VP People or Chief People Officer','AI tools dramatically increasing TA leverage','Employer branding skills increasingly valued'],cons:['Highly sensitive to economic cycles — TA teams often cut first','Quality-of-hire metrics remain hard to establish','Constant pressure from unrealistic stakeholder expectations','Managing candidate experience at scale requires discipline'],skills:['Boolean Search & Sourcing','ATS Management (Greenhouse, Lever)','Employer Branding','Interview Design','Data Analytics','Workforce Planning','DEI Sourcing'],tips:['Build a data-driven approach to TA from day one','Invest in employer branding competence','Develop deep expertise in AI sourcing tools']},
+'cx-director':{icon:'⭐',title:'CX Director',domain:'R',sub:'Designs and orchestrates every customer touchpoint to build loyalty, advocacy and long-term commercial value.',stats:[{l:'Demand',v:'↑24%',n:'CX investment at all-time high'},{l:'Salary EU',v:'€70–120K',n:'Enterprise CX directors well-compensated'},{l:'Remote',v:'58%',n:'Hybrid across sectors'}],market:"Customer Experience has become a boardroom priority. In 2025, with product differentiation harder to sustain and switching costs lower than ever, the quality of the experience is the last true moat.",quote:'"CX is no longer a department. It\'s a competitive strategy." — Forrester Research, 2025',sent:[{l:'Industry Demand',s:84},{l:'Salary Growth',s:76},{l:'Remote Flexibility',s:60},{l:'Career Longevity',s:82}],pros:['Strategic function with direct board-level visibility','Growing investment in CX technology and measurement','Path leads to Chief Customer Officer or COO','Combines analytical, emotional and strategic skills uniquely'],cons:['CX improvements require cross-functional buy-in that is hard to achieve','ROI of CX investment is slow to materialise','Requires navigating operational and experience-led thinking','Role scope varies enormously between organisations'],skills:['Journey Mapping','Voice of Customer (VOC)','NPS / CSAT / CES','Service Design','CX Technology (Medallia, Qualtrics)','Cross-functional Leadership','Customer Data Analytics'],tips:['Build a rigorous measurement framework early','Develop commercial fluency: tie CX to revenue, retention and cost reduction','Master stakeholder management — CX only works with full alignment']},
+'community-manager':{icon:'🌐',title:'Community Manager',domain:'R',sub:'Builds communities of customers and advocates that drive retention, advocacy and product insight.',stats:[{l:'Demand',v:'↑20%',n:'Creator economy and platform growth'},{l:'Salary EU',v:'€35–65K',n:'Head of Community up to €80K'},{l:'Remote',v:'85%',n:'Among the most remote-compatible roles'}],market:"Community management has evolved from social media moderation to a strategic function driving product feedback, customer retention and brand advocacy. The most valuable community managers can quantify impact on business metrics.",quote:'"A great community turns your customers into your most powerful marketing channel." — Head of Community, Notion',sent:[{l:'Industry Demand',s:76},{l:'Salary Growth',s:65},{l:'Remote Flexibility',s:88},{l:'Career Longevity',s:74}],pros:['Highly creative and purpose-driven role','Strong path to Head of Community or VP Growth','Remote-first with globally accessible opportunities','Growing recognition of community as a business asset'],cons:['Compensation often undervalues strategic contribution','Metrics for community ROI are still maturing','Emotional labour of managing conflicts and difficult members','Role scope poorly defined in organisations new to community'],skills:['Community Platforms (Discord, Circle, Mighty Networks)','Content Strategy','Event Management','Data Analytics','Member Journey Design','Social Listening','Brand Voice'],tips:['Build a community health dashboard from day one','Connect community metrics to business outcomes','Develop content and event production skills']},
+'strategy-consultant':{icon:'🔬',title:'Strategy Consultant',domain:'S',sub:'Analytical navigator — helping organisations see clearly, decide boldly and move fast in complexity.',stats:[{l:'Demand',v:'Stable+',n:'AI transformation driving new briefs'},{l:'Salary EU',v:'€70–150K',n:'MBB Associates start at €90K+'},{l:'Remote',v:'35%',n:'Client proximity still matters'}],market:"Strategy consulting in 2025 is at an inflection point. The rise of AI has sparked a wave of transformation projects — every major company is asking 'what do we do about AI?' — and strategy consultants are at the centre.",quote:'"In consulting, the answer is almost never the hardest part. The hardest part is asking the right question." — Senior Partner, Big 4',sent:[{l:'Industry Demand',s:82},{l:'Salary Growth',s:78},{l:'Remote Flexibility',s:40},{l:'Career Longevity',s:75}],pros:['Extraordinary breadth of exposure to industries','Fast career progression for high performers','Alumni networks are invaluable','AI transformation wave generating significant new demand'],cons:['Work-life balance is often genuinely poor at top-tier firms','High-pressure up-or-out culture','AI automating data-gathering that defined junior roles','Client-side bringing strategy in-house'],skills:['Structured Problem Solving','Pyramid Principle Communication','Financial Modelling','Competitive Analysis','Hypothesis-driven Thinking','Data Analysis','Sector Expertise'],tips:['Master the pyramid principle: structure thinking before slides','Build a genuine sector specialism','Develop your own point of view on AI and how it applies to your focus areas']},
+'data-scientist':{icon:'📊',title:'Data Scientist',domain:'S',sub:'Insight engineer — transforming raw data into decision-making intelligence that creates competitive advantage.',stats:[{l:'Demand',v:'↑35%',n:'One of the fastest-growing roles globally'},{l:'Salary EU',v:'€65–120K',n:'ML roles exceed €150K in tech'},{l:'Remote',v:'80%',n:'Most remote-compatible technical role'}],market:"Data Science remains one of the hottest careers of the decade. In 2025, the explosion of generative AI has raised the bar — companies now expect data scientists to work with LLMs, build AI-augmented pipelines and communicate findings to non-technical executives fluently.",quote:'"Data is the new oil — but only if you know how to refine it."',sent:[{l:'Industry Demand',s:94},{l:'Salary Growth',s:88},{l:'Remote Flexibility',s:85},{l:'Career Longevity',s:88}],pros:['Among the highest salaries in non-management technical roles','Truly global and remote — skills are universally valued','Rapid career progression for strong performers','AI and ML specialisations command significant salary premium'],cons:['Technically demanding — requires continuous learning','Many companies lack infrastructure to make DS work meaningful','Role varies enormously in practice','Risk of siloing without strong communication skills'],skills:['Python / R','Machine Learning','SQL','Statistical Analysis','LLM / GenAI Integration','Data Visualisation (Tableau, Power BI)','Cloud Platforms (AWS, GCP)','Business Communication'],tips:['Build a public portfolio on GitHub or Kaggle','Communication skills are rare and valuable: learn to explain to non-technical stakeholders','Specialise in a domain — sector knowledge multiplies technical impact']},
+'innovation-manager':{icon:'💡',title:'Innovation Manager',domain:'S',sub:'Explorer and builder of breakthrough possibilities — creating conditions for new ideas to survive and scale.',stats:[{l:'Demand',v:'↑28%',n:'AI disruption surge in innovation roles'},{l:'Salary EU',v:'€60–105K',n:'Head of Innovation up to €130K'},{l:'Remote',v:'58%',n:'Hybrid — collaboration is core'}],market:"Innovation management has moved from the periphery to the centre of corporate strategy. In 2025, every industry faces AI-driven disruption and companies that don't innovate systematically are at genuine risk of irrelevance.",quote:'"Innovation is not about saying yes to everything. It\'s about saying yes to the right things, fast enough to matter." — CIO, FTSE 100',sent:[{l:'Industry Demand',s:86},{l:'Salary Growth',s:74},{l:'Remote Flexibility',s:62},{l:'Career Longevity',s:78}],pros:['Intellectually stimulating — rewards curiosity and breadth','High-visibility role connected to corporate strategy','Growing investment as AI disruption accelerates','Strong path into Chief Innovation Officer or entrepreneurship'],cons:['First role cut in downturns — seen as discretionary spend','Requires working against institutional resistance to change','Measuring impact is genuinely difficult short-term','Role scope and mandate vary widely'],skills:['Design Thinking','Lean Startup / Agile Experimentation','Technology Scouting','Ecosystem Partnerships','Business Model Innovation','Facilitation','Corporate Venturing','AI & Emerging Tech Literacy'],tips:['Build a portfolio of real experiments with measurable outcomes','Develop ecosystem skills: partnering with startups is a key differentiator','Frame innovation in terms of risk-adjusted return']},
+'product-manager':{icon:'📱',title:'Product Manager',domain:'S',sub:'Voice of the customer translated into product decisions — bridging business, technology and user experience.',stats:[{l:'Demand',v:'↑29%',n:'Digital product economy driving growth'},{l:'Salary EU',v:'€60–110K',n:'Senior PM up to €150K in tech'},{l:'Remote',v:'75%',n:'Highly remote-compatible in tech'}],market:"Product Management has become one of the most sought-after roles in the technology economy. In 2025, AI is dramatically changing what products can do — making PMs who understand AI capabilities and limitations particularly valuable.",quote:'"The best PMs don\'t ask for features. They bring problems and let the team find solutions." — CTO, Series C startup',sent:[{l:'Industry Demand',s:90},{l:'Salary Growth',s:84},{l:'Remote Flexibility',s:78},{l:'Career Longevity',s:86}],pros:['One of the highest-impact roles in tech','Clear path from PM to VP Product to CPO','Growing demand across every industry digitalising','AI fluency is a genuine premium differentiator'],cons:['Extreme ambiguity can be draining','Influence without authority is genuinely difficult','Requires constant context-switching across stakeholders','Technical debt and engineering constraints are constant battles'],skills:['Product Discovery','Roadmapping','A/B Testing','User Research','SQL / Data Analysis','Agile / Scrum','OKR Management','AI / ML Product Literacy','Stakeholder Communication'],tips:['Build your customer empathy muscle relentlessly','Learn SQL and basic data analysis — data-fluent PMs make better decisions','Develop a signature way of writing product specs']},
+'chief-data-officer':{icon:'🗄️',title:'Chief Data Officer',domain:'S',sub:'Transforms data into a strategic asset — driving decisions, products and competitive advantage.',stats:[{l:'Demand',v:'↑40%',n:'AI adoption creating CDO demand surge'},{l:'Salary EU',v:'€120–200K',n:'C-suite compensation with equity'},{l:'Remote',v:'45%',n:'Executive role — presence matters'}],market:"The Chief Data Officer role is experiencing explosive growth driven by AI adoption. Organisations that haven't built strong data foundations are discovering they can't effectively deploy AI at scale — making the CDO function mission-critical.",quote:'"Data is not a department. It\'s the operating system of the modern organisation." — CDO, global financial institution',sent:[{l:'Industry Demand',s:92},{l:'Salary Growth',s:88},{l:'Remote Flexibility',s:48},{l:'Career Longevity',s:84}],pros:['Rapidly growing C-suite role with board-level influence','AI adoption has made data infrastructure a strategic priority','Combines technical, commercial and people leadership','Strong equity upside in tech companies'],cons:['Role is complex and often poorly scoped at executive level','Requires navigating resistance to data-driven culture change','CDO tenure is short — typically 2–3 years','Requires deep partnership with CTO and CMO to succeed'],skills:['Data Architecture','AI / ML Strategy','Data Governance','Cloud Data Platforms','Business Intelligence','Executive Communication','Change Management','Privacy & Compliance'],tips:['Build your business acumen as aggressively as your technical skills','Establish data governance frameworks early','Develop a CDO narrative: what does the organisation look like when data works well?']},
+'ux-researcher':{icon:'🔎',title:'UX Researcher',domain:'S',sub:'Translates user behaviours and needs into product intelligence that shapes better decisions.',stats:[{l:'Demand',v:'↑22%',n:'Product-led growth driving UXR demand'},{l:'Salary EU',v:'€50–90K',n:'Senior UXR up to €110K in tech'},{l:'Remote',v:'80%',n:'Highly remote-compatible'}],market:"UX Research has matured from a nice-to-have to a strategic function. As AI makes it easier to build software, the competitive advantage shifts to understanding users better than anyone else.",quote:'"We don\'t build what we think users want. We build what we know they need — because we\'ve watched them struggle." — Head of UXR, unicorn',sent:[{l:'Industry Demand',s:80},{l:'Salary Growth',s:70},{l:'Remote Flexibility',s:82},{l:'Career Longevity',s:80}],pros:['Highly intellectually stimulating with genuine business impact','Strong demand in tech, fintech, healthcare and consumer products','Growing strategic influence in product-led organisations','Excellent remote and flexible working conditions'],cons:['Can be undervalued without strong product culture','Research insights are frequently ignored under commercial pressure','Requires significant stakeholder communication skills','Field evolving rapidly with new AI tools'],skills:['Qualitative Research (Interviews, Ethnography)','Usability Testing','Survey Design','Quant Research (Analytics, A/B Testing)','Journey Mapping','Figma / Miro','Insight Communication'],tips:['Learn both qual and quant methods — researchers who bridge both are significantly more valued','Develop strong storytelling skills: an insight that can\'t be communicated won\'t be used','Build relationships with product and design leaders early']}};
+
+const AREA_MAP={marketing:{next:['marketing-leader','brand-director','partnerships-manager'],target:['founder-entrepreneur','cx-director','chief-of-staff']},sales:{next:['account-executive','partnerships-manager','brand-director'],target:['sales-director','founder-entrepreneur','chief-of-staff']},product:{next:['product-manager','ux-researcher','innovation-manager'],target:['founder-entrepreneur','chief-data-officer','strategy-consultant']},engineering:{next:['product-manager','data-scientist','ux-researcher'],target:['founder-entrepreneur','chief-data-officer','chief-of-staff']},data:{next:['data-scientist','product-manager','strategy-consultant'],target:['chief-data-officer','innovation-manager','founder-entrepreneur']},strategy:{next:['strategy-consultant','innovation-manager','product-manager'],target:['founder-entrepreneur','chief-data-officer','program-director']},operations:{next:['operations-manager','project-manager','supply-chain-manager'],target:['chief-of-staff','program-director','strategy-consultant']},finance:{next:['strategy-consultant','chief-of-staff','operations-manager'],target:['chief-data-officer','founder-entrepreneur','program-director']},hr:{next:['hr-business-partner','talent-acquisition-lead','ld-manager'],target:['cx-director','chief-of-staff','innovation-manager']},customer:{next:['customer-success-manager','community-manager','ld-manager'],target:['cx-director','product-manager','sales-director']},design:{next:['ux-researcher','community-manager','innovation-manager'],target:['product-manager','founder-entrepreneur','cx-director']},startup:{next:['partnerships-manager','sales-director','marketing-leader'],target:['founder-entrepreneur','innovation-manager','chief-of-staff']},other:{next:['chief-of-staff','operations-manager','strategy-consultant'],target:['founder-entrepreneur','program-director','innovation-manager']}};
+const DOMAIN_ALL={E:['operations-manager','project-manager','chief-of-staff','supply-chain-manager','program-director'],I:['sales-director','marketing-leader','founder-entrepreneur','account-executive','brand-director','partnerships-manager'],R:['hr-business-partner','customer-success-manager','ld-manager','talent-acquisition-lead','cx-director','community-manager'],S:['strategy-consultant','data-scientist','innovation-manager','product-manager','chief-data-officer','ux-researcher']};
+function suggestCareers(area,leadDomain){if(area&&AREA_MAP[area])return AREA_MAP[area];const all=DOMAIN_ALL[leadDomain];return{next:all.slice(0,3),target:all.slice(2,5)};}
+
+const ARCH={E:{t:'The Executor',d:"You are results-driven and operationally excellent. Your power lies in turning visions into concrete reality through method, discipline and a fierce sense of ownership."},I:{t:'The Influencer',d:"You possess the rare ability to move people into action. Through charisma, ambition and persuasion, you open doors where others see walls and inspire those around you."},R:{t:'The Relationship Builder',d:"You are the beating heart of any team. Your emotional intelligence, empathy and ability to connect people create trust, cohesion and a culture where everyone feels they belong."},S:{t:'The Strategic Thinker',d:"You see what others miss. Your analytical and visionary mind anticipates trends, synthesises information and charts the right course — even in the most complex conditions."}};
+const INS={E:{s:['Reliability and a deep sense of duty','Ability to organise and manage complex systems','Persistence and tenacity in following through'],g:['Delegating without micromanaging','Tolerating ambiguity and improvisation','Balancing doing with reflecting and strategising']},I:{s:['Charisma and natural persuasiveness','Ambitious vision and performance orientation','Ability to energise and motivate those around you'],g:['Practising deeper listening and empathy','Recognising the quieter contributions within the team','Slowing down before deciding in sensitive situations']},R:{s:['Emotional intelligence and empathetic listening','Building trust and cohesion within teams','Spotting and nurturing potential in others'],g:['Standing your ground and asserting your own needs','Engaging with conflict rather than avoiding it','Balancing the needs of others with your own']},S:{s:['Deep critical and analytical thinking','Connecting patterns and uncovering hidden insights','Forward-looking orientation and openness to innovation'],g:['Moving from analysis to action more quickly','Communicating ideas accessibly to non-experts','Balancing deep reflection with pragmatic execution']}};
+
+let QS=[],curQ=0,ANS={},EMAIL='',ROLE='',LEAD='E';
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goAssess(){showPage('page-assess');}
+function backToResults(){showPage('page-assess');showSc('s-results');}
+function showSc(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+
+window.addEventListener('DOMContentLoaded',()=>{const cr=localStorage.getItem('hyl_role');if(cr){const sel=document.getElementById('roleIn');if([...sel.options].some(o=>o.value===cr))sel.value=cr;}});
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function startTest(){
+  const r=document.getElementById('roleIn').value;
+  if(!r){alert('Please select your current work area.');return;}
+  EMAIL='anon_'+Math.random().toString(36).slice(2,9);ROLE=r;
+  localStorage.setItem('hyl_role',r);
+  QS=shuffle(QP);ANS={};curQ=0;
+  document.getElementById('pb').style.display='block';
+  showSc('s-q');renderQ(null);
+}
+
+function updProg(){const p=Math.round((curQ/QS.length)*100);document.getElementById('pf').style.width=p+'%';document.getElementById('navR').textContent=`${curQ+1} / ${QS.length}`;}
+
+function renderQ(dir){
+  updProg();
+  const q=QS[curQ],ans=ANS[q.id];
+  let dots='';
+  for(let i=0;i<QS.length;i++){
+    const cls=i<curQ?'done':i===curQ?'curr':'';
+    dots+=`<span class="qdot ${cls}"></span>`;
+  }
+  const newHTML=`<div class="qcard" id="qcard">
+    <div class="qstep"><span>Question ${curQ+1} of ${QS.length}</span><span class="qstep-dots">${dots}</span></div>
+    <div class="qtext">${q.t}</div>
+    ${curQ===0?'<p class="qtap-hint">Tap an answer to continue →</p>':''}
+    <div class="lw">
+      ${[1,2,3,4,5].map(v=>{const sel=ans==v;return`<label><input type="radio" name="${q.id}" value="${v}" ${sel?'checked':''} onchange="recA('${q.id}',${v})"><div class="lb${sel?' sel':''}"><span class="ln">${v}</span><span class="ll">${LL[v-1]}</span></div></label>`;}).join('')}
+    </div>
+  </div>`;
+  const qc=document.getElementById('qc');
+  if(!dir){qc.innerHTML=newHTML;}
+  else{
+    const old=document.getElementById('qcard');
+    if(old)old.classList.add(dir==='fwd'?'exit-left':'exit-right');
+    setTimeout(()=>{
+      qc.innerHTML=newHTML;
+      const card=document.getElementById('qcard');
+      card.classList.add(dir==='fwd'?'enter-right':'enter-left');
+      requestAnimationFrame(()=>requestAnimationFrame(()=>card.classList.remove('enter-right','enter-left')));
+    },160);
+  }
+  const prev=document.getElementById('btnPrev');
+  prev.classList.toggle('hidden',curQ===0);
+  const btn=document.getElementById('btnNext');
+  btn.textContent=curQ===QS.length-1?'See Results →':'Next →';
+  btn.disabled=!ans;
+}
+
+function recA(qId,v){
+  ANS[qId]=v;
+  document.getElementById('btnNext').disabled=false;
+  document.querySelectorAll(`input[name="${qId}"]`).forEach(i=>{const b=i.nextElementSibling;if(i.value==v)b.classList.add('sel');else b.classList.remove('sel');});
+  setTimeout(()=>nextQ('fwd'),320);
+}
+function nextQ(dir){if(!ANS[QS[curQ].id])return;if(curQ===QS.length-1){processRes();return;}curQ++;renderQ(dir||'fwd');}
+function prevQ(){if(curQ>0){curQ--;renderQ('back');}}
+
+function calc(){const ss={},ds={E:0,I:0,R:0,S:0};QP.forEach(q=>{ss[q.s]=(ss[q.s]||0)+(ANS[q.id]||3);ds[q.d]+=(ANS[q.id]||3);});return{ss,ds};}
+function processRes(){showSc('s-load');document.getElementById('pf').style.width='100%';document.getElementById('navR').textContent='Complete';setTimeout(buildResults,1800);}
+
+function buildResults(){
+  const{ss,ds}=calc();LEAD=Object.keys(ds).sort((a,b)=>ds[b]-ds[a])[0];
+  const leadD=DOM[LEAD],sortedD=Object.keys(ds).sort((a,b)=>ds[b]-ds[a]);
+  const dpct={};Object.keys(ds).forEach(k=>{dpct[k]=Math.round((ds[k]/40)*100);});
+  const ranked=Object.keys(ss).sort((a,b)=>ss[b]-ss[a]),top5=ranked.slice(0,5);
+  const byD={E:[],I:[],R:[],S:[]};ranked.forEach((s,i)=>byD[STR[s].d].push({n:s,r:i+1}));
+  saveAdmin(EMAIL,LEAD,dpct,top5);
+  const ins=INS[LEAD],sug=suggestCareers(ROLE,LEAD);
+  const AREA_LABELS={marketing:'Marketing',sales:'Sales & Business Development',product:'Product Management',engineering:'Engineering & Technology',data:'Data & Analytics',strategy:'Strategy & Consulting',operations:'Operations & Project Management',finance:'Finance & Controlling',hr:'People, HR & L&D',customer:'Customer Success & CX',design:'Design & UX',startup:'Startup & Entrepreneurship',other:'General Management'};
+  const areaLabel=ROLE&&AREA_LABELS[ROLE]?AREA_LABELS[ROLE]:null;
+
+  function cellH(item,dk){const d=DOM[dk],r=item.r;let bg=d.light,c=d.color,br=`1px solid ${d.color}22`;if(r<=5){bg=d.color;c='white';br='none';}else if(r<=10){bg=d.color+'28';}return`<div class="sc" style="background:${bg};color:${c};border:${br}"><div class="rn">${r}</div><div class="sn">${STR[item.n].l}</div></div>`;}
+  function ccrd(slug){const c=CD[slug];if(!c)return'';return`<div class="cc" onclick="openCareer('${slug}')"><span class="cc-icon">${c.icon}</span><div><div class="cc-title">${c.title}</div><div class="cc-desc">${c.sub}</div><span class="cc-hint" style="color:${leadD.color}">Explore 2025 market profile →</span></div></div>`;}
+
+  document.getElementById('resC').innerHTML=`
+    <div class="rh">
+      <div style="font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:.38rem">Your Lead Domain</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.6rem,8vw,5rem);letter-spacing:.03em;line-height:.9;color:${leadD.color}">${leadD.name.toUpperCase()}</h2>
+      <div style="font-size:1.05rem;font-weight:600;margin-top:.45rem;margin-bottom:.28rem">${ARCH[LEAD].t}</div>
+      <p style="font-size:.92rem;line-height:1.65;color:var(--muted);max-width:520px">${ARCH[LEAD].d}</p>
+      <p style="font-size:.7rem;color:var(--muted);margin-top:.65rem">Work area: <strong>${areaLabel||ROLE}</strong></p>
+      <div class="dbr" style="margin-top:1.75rem">${sortedD.map(k=>`<div class="dbs" style="flex:${ds[k]};background:${DOM[k].color}"></div>`).join('')}</div>
+      <div class="dlb">${sortedD.map(k=>`<div class="dl2"><div class="dl2d" style="background:${DOM[k].color}"></div>${DOM[k].name}</div>`).join('')}</div>
+    </div>
+    <div class="sh">Domain Scores</div>
+    <div class="ss">${sortedD.map(k=>`<div class="sr"><span class="sl" style="color:${DOM[k].color}">${DOM[k].label}</span><div class="st"><div class="sf" data-p="${dpct[k]}" style="background:${DOM[k].color}"></div></div><span class="sp2" style="color:${DOM[k].color}">${dpct[k]}%</span></div>`).join('')}</div>
+    <div class="sh" style="margin-top:1.75rem">Your Talent Map · <span style="color:var(--muted)">Solid = Top 5 · Tinted = Top 6–10</span></div>
+    <div class="sgrid">${['E','I','R','S'].map(k=>`<div><div class="dch" style="background:${DOM[k].color}">${DOM[k].label}</div>${byD[k].map(item=>cellH(item,k)).join('')}</div>`).join('')}</div>
+    <div class="sh" style="margin-top:.5rem">Your Top 5 Talents</div>
+    <div style="margin-bottom:1.75rem">${top5.map((s,i)=>`<div class="t5i" style="border-left:3px solid ${DOM[STR[s].d].color}"><div class="t5r" style="color:${DOM[STR[s].d].color}">${i+1}</div><div><div class="t5n">${STR[s].l}<span class="t5t" style="color:${DOM[STR[s].d].color}">${DOM[STR[s].d].name}</span></div><div class="t5d">${STR[s].x}</div></div></div>`).join('')}</div>
+    <div class="sh">Strengths & Growth Areas</div>
+    <div class="igrid" style="margin-bottom:1.75rem">
+      <div class="ic2" style="border-top:3px solid ${leadD.color}"><h4>✦ Key Strengths</h4><ul class="il2">${ins.s.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      <div class="ic2" style="border-top:3px solid var(--muted)"><h4>↗ Growth Areas</h4><ul class="il2">${ins.g.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    </div>
+    <div class="sh">Career Paths · <span style="color:var(--muted)">Tap a role to explore the 2025 market</span></div>
+    <div class="career-section">
+      <div class="csec-lbl">
+        <span class="csec-badge" style="background:${leadD.color}22;color:${leadD.color}">⚡ Next Move</span>
+        <span class="csec-title">${areaLabel?`Natural next steps from your background in ${areaLabel}`:'Your most natural next career steps'}</span>
+      </div>
+      ${sug.next.map(s=>ccrd(s)).join('')}
+    </div>
+    <div class="career-section">
+      <div class="csec-lbl">
+        <span class="csec-badge" style="background:var(--ink);color:white">🎯 Target Role</span>
+        <span class="csec-title">Ambitious roles aligned with your full talent profile</span>
+      </div>
+      ${sug.target.map(s=>ccrd(s)).join('')}
+    </div>
+    <div class="restart-area">
+      <button class="br" onclick="restartTest()">Retake Assessment</button>
+      <button class="btn-print" onclick="window.print()">🖨 Print / Save as PDF</button>
+    </div>`;
+
+  showSc('s-results');
+  setTimeout(()=>{document.querySelectorAll('.sf[data-p]').forEach(el=>{setTimeout(()=>{el.style.width=el.getAttribute('data-p')+'%';},100);});},200);
+}
+
+function restartTest(){ANS={};curQ=0;document.getElementById('pf').style.width='0%';document.getElementById('navR').textContent='Assessment';document.getElementById('pb').style.display='none';showSc('s-start');}
+
+function openCareer(slug){
+  const c=CD[slug];if(!c)return;
+  const col=DOM[c.domain].color,dn=DOM[c.domain].name;
+  const statsH=c.stats.map(s=>`<div class="stc"><div class="stl">${s.l}</div><div class="stv" style="color:${col}">${s.v}</div><div class="stn">${s.n}</div></div>`).join('');
+  const sentH=c.sent.map(s=>`<div class="sentrow"><div class="sentlb"><span class="sentnm">${s.l}</span><span class="sentsc" style="color:${col}">${s.s}/100</span></div><div class="senttr"><div class="sentfi" data-sw="${s.s}" style="background:${col}"></div></div></div>`).join('');
+  document.getElementById('cpC').innerHTML=`
+    <div style="background:${col};padding:.42rem 1.25rem;"><span class="dband-l">${dn} Domain</span></div>
+    <div class="cp">
+      <div class="ctb"><div class="cib">${c.icon}</div><div class="ctlg" style="color:${col}">${c.title}</div><p class="csp">${c.sub}</p></div>
+      <div class="sstrip">${statsH}</div>
+      <div class="tcol"><div class="ccard full"><div class="cts">Market Overview · 2025</div><p class="cbody">${c.market}</p><div class="mqt" style="border-color:${col}">${c.quote}</div></div></div>
+      <div class="tcol">
+        <div class="ccard"><div class="cts">Market Sentiment</div>${sentH}</div>
+        <div class="ccard"><div class="cts">Key Skills in Demand</div><p style="font-size:.8rem;color:var(--muted);margin-bottom:.6rem">Most requested in current job postings:</p><div class="tags">${c.skills.map(s=>`<span class="tag" style="border-color:${col}22;background:${col}08">${s}</span>`).join('')}</div></div>
+      </div>
+      <div class="tcol">
+        <div class="ccard"><div class="cts">✦ Strengths in Today's Market</div><ul class="blist pros">${c.pros.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+        <div class="ccard"><div class="cts">◆ Challenges & Blind Spots</div><ul class="blist cons">${c.cons.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+      </div>
+      <div class="tcol"><div class="ccard full"><div class="cts">→ How to Position Yourself for Success</div><ul class="blist tips">${c.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>
+      <div class="bbk"><button class="bbtn" onclick="backToResults()">← Back to Your Results</button></div>
+    </div>`;
+  showPage('page-career');
+  setTimeout(()=>{document.querySelectorAll('.sentfi[data-sw]').forEach(el=>{el.style.width=el.getAttribute('data-sw')+'%';});},300);
+}
+
+function saveAdmin(email,leadDomain,dpct,top5){
+  const key='hyl_admin_results';let results=[];
+  try{results=JSON.parse(localStorage.getItem(key))||[];}catch(e){}
+  const idx=results.findIndex(r=>r.email===email);
+  const rec={email,leadDomain,role:ROLE,domainScores:dpct,top5Strengths:top5,completedAt:new Date().toISOString()};
+  if(idx>=0)results[idx]=rec;else results.push(rec);
+  localStorage.setItem(key,JSON.stringify(results));
+}
+</script>
+</body>
+</html>
